@@ -1,0 +1,44 @@
+{
+  "title": "Wrong Number, Right Man",
+  "premise": "June still leaves voicemails on her late mother's old number. The number now belongs to Cole, the new boss who has seven days to cut half her floor. He finds out first.",
+  "model": "happywan",
+  "look": {
+    "photo": "Shot on 35mm film with a 50mm lens, shallow focus, fine grain, true skin texture.",
+    "light": "Rainy city palette: deep petrol blue shadows, warm orange lamps, soft contrast."
+  },
+  "cast": {
+    "june": {
+      "name": "June Hale", "age": 29, "body": "slim woman of average height",
+      "face": "A woman with warm brown skin, dark brown eyes, a rounded nose, light freckles over the cheeks, a thin, pale, long-healed scar through the left eyebrow, and thick dark curls cut just above the shoulders. Almost no makeup.",
+      "acting": "Talks fast and uses her hands, goes completely still when something hurts.",
+      "outfits": {
+        "work": "a mustard knit cardigan over a white tee, dark green corduroy trousers, worn white sneakers, one thin silver chain",
+        "home": "an oversized faded navy sweatshirt, grey cotton shorts to the knee, thick cream socks, no shoes"
+      }
+    },
+    "cole": {
+      "name": "Cole Maddox", "age": 35, "body": "tall broad-shouldered man",
+      "face": "A man with light olive skin, grey-green eyes, straight heavy eyebrows, a slightly crooked nose, short black hair with a little grey at the temples, and two days of stubble.",
+      "acting": "Stands still, holds eye contact, smiles only with his eyes.",
+      "outfits": {
+        "suit": "a crisp white dress shirt with the collar open and both cuffs buttoned, no tie, charcoal suit trousers, black leather belt and shoes, a steel watch",
+        "stained": {"base": "suit", "change": "a large brown coffee stain on his left chest, beside the buttons, which is the right side of the picture when he faces the camera"}
+      }
+    },
+    "derek": {
+      "name": "Derek Voss", "age": 41, "body": "lean man of average height",
+      "face": "A man with pale skin, narrow blue eyes, thin lips, a sharp chin, neatly parted sandy hair and rimless glasses. Clean shaven.",
+      "acting": "Smiles with his mouth only.",
+      "outfits": {
+        "vest": "a light blue shirt, a grey knitted vest, a narrow navy tie tucked under the vest, beige chinos, brown loafers"
+      }
+    }
+  },
+  "places": {
+    "elevator": {"name": "Elevator", "desc": "Inside a modern office elevator: brushed dark steel walls, a warm strip of light along the ceiling, a steel handrail along the back wall, a column of round floor buttons beside the doors."},
+    "floor": {"name": "Open office", "desc": "An open-plan creative studio on a high floor: long oak desks, pinned sketches, orange desk lamps, a wall of tall windows with rain and a blue-grey city behind."},
+    "kitchen": {"name": "June's kitchen", "desc": "A small old city apartment kitchen at night: petrol blue cabinets, a worn wooden counter, one hanging orange lamp, a rainy window over the sink, a second empty chair at a tiny round table."},
+    "corner": {"name": "Cole's office", "desc": "A dark corner office at night: a large walnut desk, one brass lamp turned on, a leather chair, bare shelves with two unopened moving boxes, rain on floor-to-ceiling windows."}
+  },
+  "test": {"who": "june", "outfit": "work", "sec": 8, "action": "She walks toward the camera down an office corridor, looks back over her left shoulder, then turns to the camera again and laughs."}
+}

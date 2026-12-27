@@ -1,0 +1,6 @@
+__pycache__/
+.dreamina/
+out/
+*.mp4
+script.md
+board.html

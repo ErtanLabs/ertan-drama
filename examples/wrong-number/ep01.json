@@ -1,0 +1,39 @@
+{
+  "series": "series.json", "episode": 1, "title": "Leave a Message",
+  "hook": "Coffee hits a stranger's white shirt before anyone knows who he is.",
+  "cliffhanger": "Cole hears June's private voicemail about him. Will he tell her?",
+  "clips": [
+    {"id": "A", "place": "elevator", "time": "morning", "wear": {"june": "work", "cole": "suit"},
+     "start": "June holds a full paper coffee cup in her right hand. Cole stands alone inside with a black phone in his left hand",
+     "shots": [
+      {"id": "1", "sec": 2, "frame": "medium two-shot from inside the elevator", "cast": ["june", "cole"], "action": "June squeezes in through the closing doors, bumps into Cole and the coffee bursts out through the lid of her paper cup onto his left chest, leaving the brown stain.", "eyes": "June looks at the stain on his shirt, Cole looks down at it", "becomes": {"cole": "stained"}, "lines": [{"who": "june", "text": "Wait, wait! Oh no.", "tone": "out of breath"}], "sound": "doors sliding, a splash"},
+      {"id": "2", "sec": 3, "frame": "close-up on June", "cast": ["june"], "action": "She stares at the stain, then up at him, and tries to joke her way out.", "eyes": "she looks up at Cole, who is just right of the camera", "lines": [{"who": "june", "text": "Who wears white on a Monday?", "tone": "nervous, joking"}]},
+      {"id": "3", "sec": 2, "frame": "close-up on Cole", "cast": ["cole"], "action": "He looks down at his shirt, then at her, completely calm.", "eyes": "he looks down at June, who is just left of the camera", "lines": [{"who": "cole", "text": "Someone optimistic.", "tone": "dry"}]},
+      {"id": "4", "sec": 5, "frame": "medium shot over Cole's shoulder", "cast": ["june", "cole"], "action": "June dabs his shirt once with her cardigan sleeve, realizes what she is doing and pulls her hand back. She leans in as if sharing a secret.", "eyes": "June looks up into Cole's eyes, he looks down at her", "lines": [{"who": "june", "text": "Hide it. The new boss starts today. I hear he eats people.", "tone": "whispering"}]},
+      {"id": "5", "sec": 3, "frame": "tight close-up on Cole", "cast": ["cole"], "action": "The doors open and light crosses his face. He almost smiles.", "eyes": "he looks out through the open doors, past the camera", "lines": [{"who": "cole", "text": "Only on Mondays.", "tone": "quiet"}], "sound": "elevator chime"}
+     ]},
+    {"id": "B", "place": "floor", "time": "morning", "wear": {"june": "work", "cole": "stained", "derek": "vest"},
+     "start": "Derek stands alone in front of the windows, facing the staff, who are behind the camera. June stands at the front of the staff. The aisle where Cole enters is off to the right of the frame",
+     "shots": [
+      {"id": "1", "sec": 3, "frame": "medium shot on Derek", "cast": ["derek"], "action": "Derek claps his hands together once, turns his head and holds one open hand out toward the empty aisle.", "eyes": "he looks and points to the right of the frame, where nobody stands yet", "lines": [{"who": "derek", "text": "Everyone, meet our new CEO.", "tone": "too cheerful"}]},
+      {"id": "2", "sec": 3, "frame": "slow push in on Cole", "cast": ["cole"], "action": "Cole walks up the aisle between the desks, the brown stain clear on his left chest, and stops.", "eyes": "he looks straight ahead at the staff behind the camera", "sound": "footsteps, the room goes quiet"},
+      {"id": "3", "sec": 2, "frame": "extreme close-up on June", "cast": ["june"], "action": "Her smile disappears. Her eyes drop and close.", "eyes": "she looks at Cole, just right of the camera, then down", "sound": "rain on glass"},
+      {"id": "4", "sec": 5, "frame": "medium close-up on Cole", "cast": ["cole"], "action": "He speaks to the room without raising his voice. His face stays serious.", "eyes": "he looks across the staff on both sides of the camera", "lines": [{"who": "cole", "text": "Seven days. Then I cut half this floor.", "tone": "level, not cruel"}]},
+      {"id": "5", "sec": 2, "frame": "over-the-shoulder shot from Cole to June", "cast": ["june", "cole"], "action": "The people around June look away. Cole's eyes stop on her.", "eyes": "Cole looks at June, June looks back at him"}
+     ]},
+    {"id": "C", "place": "kitchen", "time": "night", "light": "one warm orange hanging lamp, dark blue rain light from the window", "wear": {"june": "home"},
+     "start": "June is alone and holds a phone in a yellow case to her right ear. Two mugs are on the table, one of them unused",
+     "shots": [
+      {"id": "1", "sec": 4, "frame": "wide shot from behind June", "cast": ["june"], "action": "June sits at the tiny table facing the rainy window with her back to the camera, the empty chair opposite her.", "lines": [{"who": "june", "text": "Hi, Mom. Day two hundred and twelve.", "how": "dub", "at": 0.6, "file": "voicemail.wav", "for": 3.4}], "sound": "rain, a voicemail tone"},
+      {"id": "2", "sec": 5, "frame": "low close-up at table height on the mug and her hand", "cast": ["june"], "action": "Only the mug, her hand and her navy sleeve are in the picture. Her free hand slowly turns the unused mug by its handle.", "lines": [{"who": "june", "text": "I threw coffee on my new boss. He's going to fire me.", "how": "dub", "file": "voicemail.wav", "from": 3.4, "for": 5}]},
+      {"id": "3", "sec": 5, "frame": "close-up of June's face and dark curls reflected in the rainy window", "cast": ["june"], "action": "From the first frame to the last the thick navy sleeve of her folded arm covers her mouth and chin completely, up to just under her nose. Her eyes, forehead and curls stay in clear view. Rain runs over the reflection. Only her eyes smile, then they go still.", "lines": [{"who": "june", "text": "The worst part? He has kind eyes. You'd like him.", "how": "dub", "file": "voicemail.wav", "from": 8.4, "for": 5}]}
+     ]},
+    {"id": "D", "place": "corner", "time": "night", "light": "one brass desk lamp, the rest of the room in deep blue shadow", "wear": {"cole": "stained"},
+     "start": "Cole is alone in the leather chair. A black phone lies face up on the desk",
+     "shots": [
+      {"id": "1", "sec": 3, "frame": "close-up on the desk", "cast": ["cole"], "action": "The black phone buzzes across the wood and its whole screen lights up as one plain, completely blank white glow. Cole's hand comes in and taps it.", "card": "1 new voicemail", "sound": "phone buzzing"},
+      {"id": "2", "sec": 5, "frame": "medium close-up on Cole", "cast": ["cole"], "action": "He holds a paper file low, so the stain on his chest stays in view, and keeps reading while the message plays, then his eyes stop moving.", "lines": [{"who": "june", "text": "I threw coffee on my new boss. He's going to fire me.", "how": "dub", "fx": "phone", "file": "voicemail.wav", "from": 3.4, "for": 5}]},
+      {"id": "3", "sec": 6, "frame": "medium shot of Cole from the waist up, pushing in slowly only at the end", "cast": ["cole"], "action": "The file is already on the desk. He lowers his head and looks down at the stain on his own chest for a full second. Then he lifts his eyes to the phone on the desk and does not move. His lips stay closed.", "lines": [{"who": "june", "text": "The worst part? He has kind eyes. You'd like him.", "how": "dub", "fx": "phone", "file": "voicemail.wav", "from": 8.4, "for": 5}], "sound": "rain, then silence"}
+     ]}
+  ]
+}
