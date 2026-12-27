@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your own AI drama | ErtanLabs</title>
+<meta name="description" content="A step-by-step guide to your first AI micro drama episode with ertan-drama, a free Claude Code skill by ErtanLabs.">
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Manrope;font-weight:400;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Manrope;font-weight:600;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Manrope;font-weight:800;src:url(fonts/manrope-latin-800-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:JBMono;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--night:#0b1820;--panel:#12252f;--line:#294350;--text:#eef3f5;--soft:#a9bcc5;--lamp:#ff9f45;--glow:#ffc27a;--blue:#7fb4ff;--good:#8fdcb8;--bad:#ff9c8a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--night);color:var(--text);font:400 17px/1.65 Manrope,system-ui,sans-serif}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:.005em;margin:0;text-wrap:balance}
+h1{font-size:clamp(52px,8.4vw,116px)}
+h2{font-size:clamp(36px,4.6vw,60px);margin-bottom:18px}
+h3{font-size:20px;font-weight:800;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 16px;max-width:62ch}
+a{color:var(--glow);text-underline-offset:3px}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+code{font:400 .92em/1.5 JBMono,Consolas,monospace;color:var(--glow)}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.soft{color:var(--soft)}
+
+/* opening */
+.open{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:64px;align-items:center;min-height:min(100vh,860px);padding-top:48px;padding-bottom:48px}
+.open p{font-size:20px;color:var(--soft);margin:24px 0 28px;max-width:46ch}
+.by{font-weight:800;margin-bottom:28px;display:block;color:var(--text);text-decoration:none}
+.go{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.btn{display:inline-block;background:var(--lamp);color:#1b0f02;border:0;border-radius:8px;padding:13px 22px;font-weight:800;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--glow);color:#1b0f02}
+
+/* the phone that follows along */
+.phone{position:relative;aspect-ratio:9/16;width:100%;border-radius:34px;overflow:hidden;background:#000;border:7px solid #060d12;box-shadow:0 0 0 1px #3a5563,0 30px 70px #0009}
+.phone video,.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone figure{position:absolute;inset:0;margin:0;opacity:0}
+.phone figure.on{opacity:1}
+.sub{position:absolute;left:18px;right:18px;bottom:19%;text-align:center;font-weight:800;font-size:18px;line-height:1.3;color:#fff;text-shadow:0 0 3px #000,0 2px 10px #000,0 0 18px #000}
+.film{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:72px;align-items:start}
+.side{position:sticky;top:max(24px,calc(50vh - 270px));padding-bottom:40px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:28px 0 0;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:46px minmax(0,1fr);margin-bottom:34px}
+.steps>li::before{content:counter(s);font:400 30px/1 Anton,Impact,sans-serif;color:var(--lamp);padding-top:1px}
+.copy{position:relative;background:#071118;border:1px solid var(--line);border-radius:8px;margin:12px 0 16px}
+.copy pre{margin:0;padding:15px 92px 15px 17px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 15px/1.6 JBMono,Consolas,monospace;color:var(--text)}
+.copy button{position:absolute;top:9px;right:9px;background:#1c3542;border:0;border-radius:6px;padding:6px 13px;font-size:14px;font-weight:600;cursor:pointer}
+.copy button:hover{background:#294b5b}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 0;font-weight:800}
+summary:hover{color:var(--glow)}
+details>div{padding:0 0 14px}
+.os{display:inline-flex;gap:4px;background:#071118;border:1px solid var(--line);border-radius:8px;padding:4px}
+.os button{background:none;border:0;border-radius:5px;padding:6px 14px;font-weight:600;font-size:15px;cursor:pointer;color:var(--soft)}
+.os button[aria-pressed=true]{background:#24414f;color:var(--text)}
+[data-os]{display:none}
+.win [data-os=win],.mac [data-os=mac]{display:block}
+
+/* story maker */
+.maker{background:var(--panel);border-radius:14px;padding:26px;margin-top:26px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-weight:600;font-size:15px}
+label input{display:block;width:100%;margin-top:6px;background:#0a171f;border:1px solid #3b5867;border-radius:7px;padding:10px 12px;font-weight:400;font-size:16px}
+label input::placeholder{color:#7f97a2}
+.maker .go{margin:20px 0 6px}
+.ghost{background:none;border:1px solid #4a6978;border-radius:8px;padding:12px 18px;font-weight:600;cursor:pointer}
+.ghost:hover{border-color:var(--glow)}
+
+/* stages */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:24px 0;border-bottom:1px solid var(--line)}
+.stage:first-of-type{padding-top:8px}
+.stage>div,.stage>p{grid-column:1/-1}
+.stage p{margin-bottom:8px}
+.price{font-weight:600;color:var(--good)}
+.price.paid{color:var(--glow)}
+.say{border-left:3px solid var(--lamp);padding-left:14px;color:var(--text)}
+.sheets{display:grid;grid-template-columns:1fr 1fr 1.37fr;gap:10px;margin:14px 0 6px}
+.sheets img{width:100%;height:190px;object-fit:cover;border-radius:7px;display:block}
+
+/* rules */
+.rule{margin-top:44px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;max-width:560px}
+.pair figure{margin:0}
+.pair img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:9px;display:block}
+.pair figcaption{font-size:15px;line-height:1.45;margin-top:9px;color:var(--soft)}
+.pair b{color:var(--good)}.pair .no b{color:var(--bad)}
+
+/* cost */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:30px;background:var(--panel);border-radius:14px;padding:26px;margin:26px 0}
+.calc label{margin-bottom:20px}
+.calc output{float:right;font-family:JBMono,monospace;color:var(--glow)}
+input[type=range]{width:100%;accent-color:var(--lamp);padding:0;margin-top:10px;border:0;background:none}
+.sum{align-self:center}
+.sum div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.sum b{font:400 34px/1.1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums}
+.hw b{color:var(--lamp)}.sd b{color:var(--blue)}
+.checks{list-style:none;padding:0;margin:22px 0 0}
+.checks label{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:400;cursor:pointer}
+.checks input{width:21px;height:21px;margin:3px 0 0;flex:none;accent-color:var(--lamp)}
+.checks input:checked+span{color:var(--soft);text-decoration:line-through}
+footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--soft);font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media(max-width:940px){
+ .film{display:block}.side{display:none}
+ .open{grid-template-columns:1fr;gap:40px;min-height:0;padding-top:32px}
+ .open .phone{width:min(270px,76vw);margin:0 auto}
+ section{padding:54px 0}
+}
+@media(max-width:620px){
+ .wrap{padding:0 20px}
+ .fields,.calc{grid-template-columns:1fr}.maker,.calc{padding:20px}
+ .steps>li{grid-template-columns:34px minmax(0,1fr)}
+ .sheets{grid-template-columns:1fr 1fr}.sheets img{height:150px}.sheets img:last-child{grid-column:1/-1}
+ .copy pre{padding:52px 15px 15px}
+ .stage{grid-template-columns:1fr}.stage .price{margin-bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="win">
+<header class="wrap open">
+  <div>
+    <span class="by">ErtanLabs</span>
+    <h1>Make your own AI drama</h1>
+    <p>From an empty folder to your first finished episode. The skill writes and checks the script, Dreamina makes the pictures and clips, and you make the decisions.</p>
+    <div class="go"><a class="btn" href="#setup">Start with the setup</a><a href="https://github.com/ErtanLabs/ertan-drama">See the free skill on GitHub</a></div>
+  </div>
+  <div class="phone">
+    <video id="v" src="img/opening.mp4" poster="img/opening.jpg" muted loop playsinline preload="metadata" aria-label="A woman spills coffee on a man's white shirt in an elevator. Made with AI."></video>
+    <div class="sub">“Who wears white<br>on a Monday?”</div>
+  </div>
+</header>
+
+<div class="wrap film">
+<main>
+
+<section id="setup" data-shot="set">
+  <h2>Set it up once</h2>
+  <p>You need <a href="https://claude.com/claude-code">Claude Code</a> and a <a href="https://dreamina.capcut.com/">Dreamina</a> account. The skill is free. Dreamina charges credits for pictures and clips.</p>
+  <ol class="steps">
+    <li><div><h3>Give Claude Code the link</h3>
+      <p>Open Claude Code and paste this. It installs the skill and looks for anything that is missing.</p>
+      <div class="copy"><pre>Install this skill for me: https://github.com/ErtanLabs/ertan-drama
+Then check that Python, ffmpeg and dreamina-novel are installed, and help me with whatever is missing.</pre><button type="button">Copy</button></div></div></li>
+    <li><div><h3>Sign in to Dreamina</h3>
+      <p>Run this in a terminal and finish the sign-in in your browser. Never paste your password into the chat.</p>
+      <div class="copy"><pre>dreamina-novel login</pre><button type="button">Copy</button></div></div></li>
+    <li><div><h3>Make a folder for your series and start</h3>
+      <p>Open a new Claude Code session in that folder and type:</p>
+      <div class="copy"><pre>/ertan-drama</pre><button type="button">Copy</button></div>
+      <p class="soft">Nothing is charged at this point. The skill shows an estimate and waits for your yes before every paid run.</p></div></li>
+  </ol>
+  <details><summary>I'd rather install it by hand</summary><div>
+    <div class="os" role="group" aria-label="Your computer"><button type="button" data-set="win" aria-pressed="true">Windows</button><button type="button" data-set="mac" aria-pressed="false">macOS or Linux</button></div>
+    <p style="margin-top:16px">Get Python 3.9 or newer and <a href="https://ffmpeg.org/download.html">ffmpeg</a> first. Then install the Dreamina tool:</p>
+    <div data-os="win"><div class="copy"><pre>irm https://dreamina.capcut.com/novel-cli/install.ps1 | iex</pre><button type="button">Copy</button></div></div>
+    <div data-os="mac"><div class="copy"><pre>curl -fsSL https://dreamina.capcut.com/novel-cli/install.sh | bash</pre><button type="button">Copy</button></div></div>
+    <p>And the skill:</p>
+    <div data-os="win"><div class="copy"><pre>git clone https://github.com/ErtanLabs/ertan-drama "$HOME\.claude\skills\ertan-drama"</pre><button type="button">Copy</button></div></div>
+    <div data-os="mac"><div class="copy"><pre>git clone https://github.com/ErtanLabs/ertan-drama ~/.claude/skills/ertan-drama</pre><button type="button">Copy</button></div></div>
+  </div></details>
+</section>
+
+<section id="story" data-shot="rain">
+  <h2>Find a story worth one more episode</h2>
+  <p>We went through 50 of the most viewed series we found on YouTube. In 35 of them, the title used at least two of these at once: someone powerful, a marriage, a humiliation, a hidden identity, a child.</p>
+  <p>You don't need all of them. Start with two people, and let one of them know something the other doesn't. Fill in what you have, leave the rest empty, and the skill will suggest three ideas.</p>
+  <form class="maker" id="maker" onsubmit="return false">
+    <div class="fields">
+      <label>First person<input name="a" placeholder="a wedding baker"></label>
+      <label>Second person<input name="b" placeholder="the best man who hired her"></label>
+      <label>What keeps them together<input name="tie" placeholder="the same wedding"></label>
+      <label>What only one of them knows<input name="secret" placeholder="he closed her last shop"></label>
+      <label>When time runs out<input name="clock" placeholder="Saturday, at the ceremony"></label>
+      <label>Where it happens<input name="place" placeholder="a small bakery"></label>
+    </div>
+    <div class="go"><button type="button" class="ghost" id="spark">Fill in an example</button><button type="reset" class="ghost">Clear</button></div>
+    <p class="soft" style="margin:14px 0 0">Your message for Claude Code:</p>
+    <div class="copy"><pre id="msg" aria-live="polite"></pre><button type="button">Copy</button></div>
+  </form>
+</section>
+
+<section id="episode" data-shot="face">
+  <h2>Shoot episode one</h2>
+  <p>The skill stops after each stage, shows you the result and asks one question. This is what to expect.</p>
+
+  <div class="stage"><h3>Pick an idea</h3><span class="price">Free</span>
+    <p>You get three ideas, the cheapest one to film and a recommendation. After you choose, it writes a plan for the season.</p>
+    <p class="say">“I like the second one, but make her older.”</p></div>
+
+  <div class="stage"><h3>Read the script out loud</h3><span class="price">Free</span>
+    <p>You get a timed script, a check for mistakes and a full estimate. The check can count seconds. It can't tell whether a line is good, so that part is yours.</p>
+    <p class="say">“Nobody talks like that. Make Cole's answer shorter.”</p></div>
+
+  <div class="stage"><h3>Create the cast and places</h3><span class="price paid">45 credits per picture for us</span>
+    <p>Each face from four angles, each outfit from the front and the back, and every location empty.</p>
+    <div class="sheets"><img src="img/face.jpg" alt="June's face from four angles" loading="lazy"><img src="img/outfit.jpg" alt="June's outfit from the back and the front" loading="lazy"><img src="img/place.jpg" alt="The empty elevator" loading="lazy"></div>
+    <p>Zoom in before you say yes. Every clip copies these pictures, so a wrong necklace here is a wrong necklace everywhere. We had to redo five of our first eleven.</p>
+    <p class="say">“The scar should be pale and old. Make that one again.”</p></div>
+
+  <div class="stage"><h3>Make the clips</h3><span class="price paid">The biggest part of the bill</span>
+    <p>Our 58-second episode was four clips of 14 or 15 seconds. The skill writes the prompts, connects the right pictures and shows you the price.</p>
+    <p>Check the prompts against the three rules below first. Then watch every clip once with sound and once without.</p>
+    <p class="say">“Clip B is wrong, Derek points at the wrong person. Make only that one again.”</p></div>
+
+  <div class="stage"><h3>Put it together</h3><span class="price">Free, except recorded voices</span>
+    <p>The skill joins the clips, adds captions and writes a receipt with what you really spent. You get one finished vertical episode.</p>
+    <p class="say">“The last shot needs one more second of silence.”</p></div>
+</section>
+
+<section id="rules" data-shot="cole">
+  <h2>Three rules that save a retake</h2>
+  <p>Most of our broken clips came from one of these. The skill warns you about all three, but you should know them too.</p>
+
+  <div class="rule"><h3>Don't describe it. Show it.</h3>
+    <p>Write “a coffee stain” and every clip invents its own. Make a picture of the stained shirt and use that as the reference.</p>
+    <div class="pair"><figure class="no"><img src="img/stain-wrong.jpg" alt="A large orange stain running down the shirt" loading="lazy"><figcaption><b>Words only.</b> This clip made up its own stain.</figcaption></figure>
+    <figure><img src="img/cole.jpg" alt="A small brown stain on the left side of the chest" loading="lazy"><figcaption><b>With a picture.</b> The stain stays where it belongs.</figcaption></figure></div></div>
+
+  <div class="rule"><h3>Write who looks at whom</h3>
+    <p>Say where everyone stands, where they look and where they point. Use the sides of the frame.</p>
+    <div class="pair"><figure class="no"><img src="img/derek-wrong.jpg" alt="Derek points toward June, who stands in the crowd" loading="lazy"><figcaption><b>“Meet our new CEO.”</b> June just got the job by accident.</figcaption></figure>
+    <figure><img src="img/derek-right.jpg" alt="Derek points to the empty right side of the frame" loading="lazy"><figcaption><b>He points right, where nobody stands yet.</b> The boss walks in next.</figcaption></figure></div></div>
+
+  <div class="rule"><h3>Voice from outside? Cover the mouth.</h3>
+    <p>If we hear someone who isn't talking in the picture, hide their mouth for the whole shot. An arm, a mug or a view from behind all work.</p>
+    <div class="pair"><figure><img src="img/rain.jpg" alt="June behind a rainy window with her mouth hidden by her sleeve" loading="lazy"><figcaption><b>Her sleeve does the work.</b> We hear her voicemail and nothing looks out of sync.</figcaption></figure></div></div>
+</section>
+
+<section id="cost" data-shot="bill">
+  <h2>Know the bill before you pay it</h2>
+  <p>This uses what we were charged at 720p in December 2026. Prices change, so treat it as a first guess. The skill asks Dreamina for the real estimate.</p>
+  <div class="calc">
+    <div>
+      <label>Episode length <output id="o1"></output><input type="range" id="len" min="15" max="120" value="58"></label>
+      <label>Pictures to make <output id="o2"></output><input type="range" id="pic" min="0" max="25" value="11"></label>
+      <label>15-second clips to redo <output id="o3"></output><input type="range" id="redo" min="0" max="6" value="1"></label>
+    </div>
+    <div class="sum" aria-live="polite">
+      <div class="hw"><span>HappyWan</span><b id="hw"></b></div>
+      <div class="sd"><span>Seedance 2.6</span><b id="sd"></b></div>
+      <p class="soft" style="margin:14px 0 0;font-size:15px">Dreamina credits. Recorded voices are extra, ours were 78 credits each. Claude is not included.</p>
+    </div>
+  </div>
+  <p>Episode two is cheaper, because the faces and places already exist. Ours needed one new picture.</p>
+</section>
+
+<section id="help" data-shot="oh">
+  <h2>When something goes wrong</h2>
+  <details><summary>Claude Code doesn't know /ertan-drama</summary><div><p>Start a new session first. If that doesn't help, check that the file <code>SKILL.md</code> is directly inside <code>.claude/skills/ertan-drama</code> in your home folder and not one folder deeper.</p></div></details>
+  <details><summary>It says dreamina-novel was not found</summary><div><p>Close the terminal and open a new one after installing the tool. If it still can't be found, ask Claude Code to locate it and set <code>DREAMINA_NOVEL</code> to its full path.</p></div></details>
+  <details><summary>A run timed out and I don't know if I paid</summary><div><p>Don't run it again, because that can charge you twice. Ask Claude to check the result of the same run. The clip may still be on its way.</p></div></details>
+  <details><summary>My character looks like someone else</summary><div><p>Look at the face picture first. If the four angles don't look like the same person, no clip will fix that. Give the face three things people remember, such as a small scar, a crooked nose or grey at the temples.</p></div></details>
+  <details><summary>The clip has strange text in it</summary><div><p>Video models misspell signs and phone screens. Ask for a blank glowing screen and add the text in the edit.</p></div></details>
+  <details><summary>I tried twice and it's still wrong</summary><div><p>Stop adding words and make the action simpler. You can also cut the bad second, or cover it with a reaction shot you already have. Both are free.</p></div></details>
+</section>
+
+<section id="upload" data-shot="june">
+  <h2>Before you upload</h2>
+  <ul class="checks">
+    <li><label><input type="checkbox"><span>I watched it on a phone, once with sound and once muted.</span></label></li>
+    <li><label><input type="checkbox"><span>Something goes wrong in the first two seconds.</span></label></li>
+    <li><label><input type="checkbox"><span>A friend who knew nothing could tell me the story in one sentence.</span></label></li>
+    <li><label><input type="checkbox"><span>The characters, the story and the dialogue are my own.</span></label></li>
+    <li><label><input type="checkbox"><span>The music and voices are mine to use.</span></label></li>
+    <li><label><input type="checkbox"><span>The AI label is turned on.</span></label></li>
+  </ul>
+  <p style="margin-top:26px">Views don't guarantee that a platform will pay you. Your own characters and a story that continues are what separate a series from a pile of clips.</p>
+</section>
+
+<footer>
+  <p>The skill is under the MIT license. June, Cole, Derek and the pictures on this page belong to ErtanLabs, and all of them were made with AI. Please use the skill for your own story.</p>
+  <p>Not sponsored by or affiliated with Dreamina or Anthropic. <a href="https://github.com/ErtanLabs/ertan-drama">ertan-drama on GitHub</a></p>
+</footer>
+</main>
+
+<aside class="side" aria-hidden="true"><div class="phone" id="follow">
+  <figure id="s-set" class="on"><img src="img/set.jpg" alt=""><div class="sub">The set is ready.<br>Nobody's here yet.</div></figure>
+  <figure id="s-rain"><img src="img/rain.jpg" alt=""><div class="sub">She has a secret.<br>Yours should too.</div></figure>
+  <figure id="s-face"><img src="img/face.jpg" alt=""><div class="sub">Same face,<br>every episode.</div></figure>
+  <figure id="s-cole"><img src="img/cole.jpg" alt=""><div class="sub">The stain stays<br>where it is.</div></figure>
+  <figure id="s-bill"><img src="img/bill.jpg" alt=""><div class="sub">He's reading<br>the bill.</div></figure>
+  <figure id="s-oh"><img src="img/oh.jpg" alt=""><div class="sub">Okay.<br>Don't panic.</div></figure>
+  <figure id="s-june"><img src="img/june.jpg" alt=""><div class="sub">So, what happens<br>in episode two?</div></figure>
+</div></aside>
+</div>
+<div class="sr" role="status" id="said"></div>
+
+<script>
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+// opening clip: only for people who have not asked for less motion
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('#v').play().catch(()=>{});
+// copy buttons
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){
+  const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}}
+$$('.copy button').forEach(b=>b.onclick=async()=>{const ok=await copy($('pre',b.parentNode).textContent);
+  b.textContent=ok?'Copied':'Select it';$('#said').textContent=ok?'Copied':'Could not copy. Select the text instead.';setTimeout(()=>b.textContent='Copy',1600)});
+// operating system
+function os(v){document.body.className=v;$$('.os button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===v))}
+$$('.os button').forEach(b=>b.onclick=()=>os(b.dataset.set));
+if(!/Win/i.test(navigator.userAgent))os('mac');
+// story maker
+const f=$('#maker').elements,ex=[
+ ['a wedding baker','the best man who hired her','the same wedding','he wrote the review that closed her last shop','Saturday, at the ceremony','a small bakery'],
+ ['a hotel night manager','a guest with a fake name','a storm that closed every road','she was sent to decide whether he keeps his job','sunrise, when the roads open','an almost empty hotel'],
+ ['a piano tuner','a man selling his grandmother\'s house','one old piano','there is a letter to her mother inside it','the auction on Friday','a quiet old house']];
+const names=['a','b','tie','secret','clock','place'];let n=0;
+function write(){const v=k=>f[k].value.trim().replace(/[.\s]+$/,''),L=['/ertan-drama','I want to make a vertical micro drama.'];
+  if(v('a')||v('b'))L.push('Main characters: '+[v('a'),v('b')].filter(Boolean).join(' and ')+'.');
+  if(v('tie'))L.push('What keeps them together: '+v('tie')+'.');
+  if(v('secret'))L.push('What only one of them knows: '+v('secret')+'.');
+  if(v('clock'))L.push('Time runs out: '+v('clock')+'.');
+  if(v('place'))L.push('Main location: '+v('place')+'.');
+  L.push(L.length>2?'Give me three ideas based on this, tell me which one is cheapest to film, and recommend one.':'Give me three different ideas, tell me which one is cheapest to film, and recommend one.');
+  $('#msg').textContent=L.join('\n')}
+$('#maker').addEventListener('input',write);
+$('#maker').addEventListener('reset',()=>setTimeout(write));
+$('#spark').onclick=()=>{names.forEach((k,i)=>f[k].value=ex[n][i]);n=(n+1)%ex.length;$('#spark').textContent='Try another example';write()};
+write();
+// credit guess: 720p, December 2026. HappyWan 76 and Seedance 2.6 111 credits per second, 45 per picture
+function sum(){const l=+$('#len').value,p=+$('#pic').value,r=+$('#redo').value,s=l+15*r,q=x=>x.toLocaleString('en-US');
+  $('#o1').textContent=l+' s';$('#o2').textContent=p;$('#o3').textContent=r;$('#hw').textContent=q(s*76+p*45);$('#sd').textContent=q(s*111+p*45)}
+$$('.calc input').forEach(i=>i.addEventListener('input',sum));sum();
+// the phone follows the section you are reading
+const secs=$$('section[data-shot]');let now='set';
+function follow(){const m=innerHeight*.45;let c=secs[0];for(const s of secs)if(s.getBoundingClientRect().top<m)c=s;
+  if(c.dataset.shot!==now){$('#s-'+now).classList.remove('on');now=c.dataset.shot;$('#s-'+now).classList.add('on')}}
+addEventListener('scroll',follow,{passive:true});addEventListener('resize',follow);follow();
+</script>
+</body>
+</html>
