@@ -10,7 +10,7 @@ Then ask the person to watch the episode once for the story. A clip can pass eve
 
 Go through each clip in this order:
 
-1. **People:** same face, hair and marks as the sheet? Is anyone in the picture twice?
+1. **People:** same face, hair and marks as the sheet? Is anyone in the picture twice? Compare the clip's first, middle and last frames against the face sheet side by side, at a similar angle where possible, and grade identity drift: **pass** (same person), **minor** (hair or marks shift, still recognisable — usually fine in wide or fast shots), **major** (a stranger would say a different person — repair before delivery, especially in close-ups). Put the grade in the review table so a second take can be compared against the first instead of judged from memory.
 2. **Hands and bodies:** fingers, walking, sitting, doors.
 3. **Carried state:** stain, ring, bag, phone color, which hand.
 4. **Eyes and hands:** when two people talk, do they look toward each other across the cut? Does a pointing hand point at the right person?

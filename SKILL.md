@@ -36,7 +36,7 @@ ffmpeg -version
 dreamina-novel status -j  # must be signed in
 ```
 
-If `dreamina-novel` is not installed, show the person Dreamina's own installer and run it only after they agree: `irm https://dreamina.capcut.com/novel-cli/install.ps1 | iex` in Windows PowerShell, `curl -fsSL https://dreamina.capcut.com/novel-cli/install.sh | bash` on macOS or Linux. If it is installed but not on the PATH, set `DREAMINA_NOVEL` to its full path for the script. If the person is not signed in, start `dreamina-novel login` and let them finish it themselves.
+If `dreamina-novel` is not installed, show the person Dreamina's own installer page and, after they agree, download the installer script, show them what it contains, and only then run it. Never pipe a remote script straight into a shell (`curl ... | bash`, `irm ... | iex`): the person should see what will run before it runs. If it is installed but not on the PATH, set `DREAMINA_NOVEL` to its full path for the script. If the person is not signed in, start `dreamina-novel login` and let them finish it themselves.
 
 `drama.py` below means `python <this skill's folder>/scripts/drama.py`. Work in the person's own project folder, never inside the skill folder.
 
